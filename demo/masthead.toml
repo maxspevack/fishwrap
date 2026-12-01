@@ -263,7 +263,6 @@ keywords = [
 "androidauthority.com" = "tech"
 "androidpolice.com" = "tech"
 "arstechnica.com" = "tech"
-"arxiv.org" = "tech"
 "aws.amazon.com" = "tech"
 "axios" = "news"
 "babylonbee" = "news"
@@ -351,10 +350,6 @@ urls = [
   "https://deadline.com/feed",
   "https://deepmind.google/blog/rss.xml",
   "https://defector.com/feed",
-  "https://export.arxiv.org/rss/cs.AI",
-  "https://export.arxiv.org/rss/cs.CL",
-  "https://export.arxiv.org/rss/cs.LG",
-  "https://export.arxiv.org/rss/stat.ML",
   "https://feeds.arstechnica.com/arstechnica/index",
   "https://feeds.bbci.co.uk/news/world/rss.xml",
   "https://feeds.feedburner.com/TheHackersNews",
