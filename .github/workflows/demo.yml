@@ -1,8 +1,6 @@
 # Fishwrap demo: build HEAD and publish fishwrap.org.
 #
-# Runs on every push to main, on dispatch, and once a day: tick.yml dispatches
-# it when the day's edition is due (05:00 in the masthead's timezone). There is
-# no cron here, because GitHub starts scheduled runs hours late.
+# Runs on every push to main, on dispatch, and once a day from the cron below.
 #
 # This is the engine's integration environment. Every run:
 #   1. installs the engine from source at this commit (make setup),
@@ -23,9 +21,19 @@
 name: demo
 
 on:
+  schedule:
+    # One slot a day, set early because GitHub starts scheduled runs hours
+    # after the slot: 5.5 to 12.8 hours over the three weeks to 2026-12-01
+    # (median 7.8, both papers, 39 runs). From this slot, 92% of those delays
+    # start the build between midnight and 06:00 Pacific, and still do if the
+    # delay grows two more hours. A frequent cron does not get around the
+    # delay: an hourly tick ran 7 times in 70 slots (#49).
+    # Re-fit with scripts/cron_fit.py. The Daily Clamour's slot is 20 minutes
+    # later, so this paper shows first what that one will do.
+    - cron: '47 1 * * *'   # 01:47 UTC = 17:47 PST the evening before
   push:
     branches: [main]
-  workflow_dispatch:   # tick.yml, daily; or by hand
+  workflow_dispatch:
 
 permissions:
   contents: write   # push to the state branch

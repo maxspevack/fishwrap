@@ -11,7 +11,7 @@ Fishwrap is the engine for the morning paper. RSS and Atom feeds go in. One edit
 The engine is a signed OCI image at `ghcr.io/maxspevack/fishwrap`. A publication is a config file and a theme. [Daily Clamour](https://dailyclamour.com) is the worked example; everything else is yours.
 
 **One edition is live. One reference demo runs alongside it:**
-*   [The Daily Clamour](https://dailyclamour.com). The flagship instance. One edition a day at 04:00 Pacific.
+*   [The Daily Clamour](https://dailyclamour.com). The flagship instance. One edition a day.
 *   [The Vanilla](https://fishwrap.org/demo/vanilla/). The reference demo, rebuilt every day from the `main` branch. This is the engine's integration environment, not a release.
 
 ---
