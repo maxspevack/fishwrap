@@ -62,9 +62,9 @@ Three things the reader does, what stays in effect, and what the engine commits 
 
 ---
 
-## One edition is live. A second is in beta.
+## One edition is live. A reference demo runs beside it.
 
-- [**The Daily Clamour**](https://dailyclamour.com). The flagship instance. One edition a day at 04:00 Pacific.
+- [**The Daily Clamour**](https://dailyclamour.com). The flagship instance. One edition a day, waiting by about 6:00 AM Pacific.
 - [**The Vanilla**](/demo/vanilla/). The reference demo — a general-purpose paper showing what the engine produces with a minimal config.
 
 Source: [github.com/maxspevack/fishwrap](https://github.com/maxspevack/fishwrap). The engine is the config file and the theme. Daily Clamour is the worked example; everything else is yours.

@@ -12,7 +12,7 @@ A release moves a new version through three places:
 
 A fourth, optional step is creating a curated GitHub Release for stable versions only.
 
-**Note on what `release.yml` does and does not update:** the release workflow publishes the OCI image to GHCR. It does **not** update `fishwrap.org`. The site is updated by `.github/workflows/demos.yml`, which runs on a daily cron (12:00 UTC) and publishes via `actions/deploy-pages`. Step 7 below covers triggering a manual demos refresh after a release so the new `RELEASE_NOTES.html` is live promptly instead of waiting up to 24 hours for the next cron.
+**Note on what `release.yml` does and does not update:** the release workflow publishes the OCI image to GHCR. It does **not** update `fishwrap.org`. The site is updated by `.github/workflows/demo.yml`, which runs on every push to `main`, on dispatch, and once a day (slot 01:47 UTC), and publishes via `actions/deploy-pages`. The push in Step 3 starts it; Step 7 below covers watching that run so you know the new `RELEASE_NOTES.html` is live.
 
 ---
 
@@ -169,14 +169,12 @@ EOF
 
 Two things happen in this step: push the new release notes to fishwrap.org, then summarize for Max.
 
-### 7a. Trigger demos.yml so fishwrap.org reflects the new release
+### 7a. Watch demo.yml so fishwrap.org reflects the new release
 
-GitHub Pages is in "GitHub Actions" mode; the only thing that updates the live site is `.github/workflows/demos.yml`. To get the new `RELEASE_NOTES.html` (and any other docs/ changes from the release commit) live without waiting for the next 12:00 UTC cron, trigger demos.yml manually:
+GitHub Pages is in "GitHub Actions" mode; the only thing that updates the live site is `.github/workflows/demo.yml`. The push to `main` in Step 3 started it, so the new `RELEASE_NOTES.html` (and any other docs/ changes from the release commit) goes live when that run finishes. Watch it:
 
 ```bash
-gh workflow run demos.yml --repo maxspevack/fishwrap
-sleep 5
-RUN_ID=$(gh run list --repo maxspevack/fishwrap --workflow=demos.yml --limit 1 --json databaseId --jq '.[0].databaseId')
+RUN_ID=$(gh run list --repo maxspevack/fishwrap --workflow=demo.yml --limit 1 --json databaseId --jq '.[0].databaseId')
 gh run watch "$RUN_ID" --repo maxspevack/fishwrap --exit-status
 ```
 
@@ -221,11 +219,11 @@ The second option is usually preferable. Suggest it to Max first.
 
 The tag doesn't move automatically. You have to choose: force-update the tag to the new SHA (visible in `git log`) or bump to the next patch version (cleaner). Suggest the bump to Max.
 
-### demos.yml failed during step 7a
+### demo.yml failed during step 7a
 
-If the demos workflow failed, the site stays at last-good (the previous successful demos.yml deploy). The release itself is still complete. The image is live, the GitHub Release exists. Only fishwrap.org is stale.
+If the demo workflow failed, the site stays at last-good (the previous successful demo.yml deploy). The release itself is still complete. The image is live, the GitHub Release exists. Only fishwrap.org is stale.
 
 Common causes:
-- One of the four demos failed to build (a feed went 404, an error in fetching). With `fail-fast: false`, this blocks the deploy step (deploy is all-or-nothing). Diagnose the specific vertical's logs, fix, re-run via `gh workflow run demos.yml`.
+- The suite, the build or the replay gate went red (the header of `demo.yml` lists the steps). Read that step's log, fix, and re-run with `gh workflow run demo.yml --repo maxspevack/fishwrap`.
 - The Pages source isn't set to "GitHub Actions" mode. Check repo settings → Pages → Source. Should be "GitHub Actions" not "Deploy from a branch."
 - `actions/deploy-pages` permissions issue. The workflow needs `pages: write` and `id-token: write` (already in the workflow file).

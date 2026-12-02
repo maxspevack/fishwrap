@@ -14,9 +14,9 @@ See the Fishwrap engine in action.
 *The Flagship Edition.* A general-purpose news, sports, tech, and culture newspaper.
 
 It demonstrates the full power of the "Glass-Box" engine:
-*   **Finite:** Updates exactly **once per day** at 04:00 AM Pacific. No infinite scroll, no "breaking news" anxiety.
+*   **Finite:** One edition a day, waiting by about 6:00 AM Pacific. No infinite scroll, no "breaking news" anxiety.
 *   **Branded:** Custom aesthetics and a recognizable masthead.
-*   **Automated:** Runs entirely on a strict schedule. The feed that ends.
+*   **Automated:** Runs on a daily schedule. The feed that ends.
 
 ---
 
