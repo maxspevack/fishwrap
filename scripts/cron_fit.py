@@ -17,6 +17,10 @@ A source is repo:workflow:HH:MM, the UTC slot the workflow's cron had over the
 period read. Leave out runs from before a slot change with --since; their
 delays would be measured against the wrong slot.
 
+The Clamour's repository was rebuilt on 2026-12-27. Its scheduled runs from
+before that day are in maxspevack/dailyclamour.com-archive, which only its
+owner can read; name it as one more source to count them.
+
 It prints the delay quantiles and, for each candidate slot, the share of the
 observed delays that would start the build inside the window (00:00 to 06:00
 America/Los_Angeles unless told otherwise): as observed, and if every delay

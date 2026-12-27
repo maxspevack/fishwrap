@@ -62,7 +62,7 @@ Per [`docs/VERSIONING.md`](../VERSIONING.md):
 - **Minor** (`v2.x.0`): new features; output may differ in non-breaking ways.
 - **Major** (`vX.0.0`): breaking changes to image surface, output paths, or output formats.
 
-This ADR establishes `v2.0.0` as the first release under the new contract. The bump from `v1.3.3` → `v2.0.0` is justified per `docs/VERSIONING.md`'s MAJOR criteria: a fundamental architectural shift in how the engine is consumed (release artifact moves from "git tag + clone-and-install" to "signed OCI image + `docker run`") that requires downstream consumers to modify their code and configurations to upgrade. [Daily Clamour's seven-issue cutover](https://github.com/maxspevack/dailyclamour.com/milestone/1) is direct evidence that the change is consumer-breaking and therefore MAJOR.
+This ADR establishes `v2.0.0` as the first release under the new contract. The bump from `v1.3.3` → `v2.0.0` is justified per `docs/VERSIONING.md`'s MAJOR criteria: a fundamental architectural shift in how the engine is consumed (release artifact moves from "git tag + clone-and-install" to "signed OCI image + `docker run`") that requires downstream consumers to modify their code and configurations to upgrade. Daily Clamour's seven-issue cutover is direct evidence that the change is consumer-breaking and therefore MAJOR.
 
 ### 8. Tag publishing
 
@@ -86,7 +86,7 @@ The recommended consumer pinning policy (exact tag, with bumps via reviewed PRs)
 
 **Negative**
 
-- **Migration cost.** Existing downstream consumers must rewrite their integration. Daily Clamour's cutover is non-trivial — see [milestone v2.0](https://github.com/maxspevack/dailyclamour.com/milestone/1).
+- **Migration cost.** Existing downstream consumers must rewrite their integration. Daily Clamour's cutover is non-trivial: a milestone of seven issues.
 - **Release-critical CI.** Image-build CI is now release-critical infrastructure. A broken release workflow blocks releases entirely. Mitigated by issue [#6](https://github.com/maxspevack/fishwrap/issues/6) (PR-time build verification catches regressions before tag time).
 - **Registry dependency.** GHCR availability is now a fishwrap dependency. Low risk, worth naming.
 
@@ -100,5 +100,5 @@ The recommended consumer pinning policy (exact tag, with bumps via reviewed PRs)
 - [`docs/VERSIONING.md`](../VERSIONING.md) — SemVer policy
 - [`docs/IMAGE_CONTRACT.md`](../IMAGE_CONTRACT.md) — consumer-facing contract document (issue [#3](https://github.com/maxspevack/fishwrap/issues/3), pending)
 - [Milestone v2.0 — Image-Based Pipeline & DC Cutover](https://github.com/maxspevack/fishwrap/milestone/1)
-- [Daily Clamour cutover milestone](https://github.com/maxspevack/dailyclamour.com/milestone/1)
+- Daily Clamour cutover milestone (seven issues, in that repository's history from before 2026-12-27, which is not public)
 - Michael Nygard, ["Documenting Architecture Decisions"](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) (2011) — the original ADR proposal

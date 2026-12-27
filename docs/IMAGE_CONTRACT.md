@@ -4,7 +4,7 @@ This document is the public contract for consumers of the fishwrap engine. If yo
 
 If you are looking for the internal decision record of why fishwrap publishes as a container image, see [ADR-001](adr/001-release-artifact.md).
 
-The canonical example consumer is [Daily Clamour](https://dailyclamour.com). Its repository is private, so §8 names its files without linking them.
+The canonical example consumer is [Daily Clamour](https://dailyclamour.com). Its repository is [`maxspevack/dailyclamour.com`](https://github.com/maxspevack/dailyclamour.com); §8 lists the files that make up the pattern.
 
 ---
 
@@ -196,7 +196,7 @@ Reasoning:
 - The same git SHA in your repo should produce the same deployed image, every time. Floating tags break that property by definition — same source, different image, depending on when CI runs.
 - Adopting new patches via reviewed PRs (e.g., from Dependabot) puts a human in front of every upgrade: read the release notes, merge, then run your own pipeline against the new image before it publishes.
 
-Daily Clamour's pinning setup is the canonical example: a Dockerfile-tracked pin, Dependabot pull requests, and a refresh dispatched on `main` after the merge as the test of the bump. Nothing runs on the pull request itself. Its version policy lives in its private repository.
+Daily Clamour's pinning setup is the canonical example: a Dockerfile-tracked pin, Dependabot pull requests, and a refresh dispatched on `main` after the merge as the test of the bump. Nothing runs on the pull request itself. Its version policy is [`docs/VERSION_POLICY.md`](https://github.com/maxspevack/dailyclamour.com/blob/main/docs/VERSION_POLICY.md) in its repository.
 
 ---
 
@@ -226,23 +226,22 @@ The following are **not** part of the contract. They may change at any time, inc
 
 ## 8. Canonical Consumer Template
 
-[Daily Clamour](https://dailyclamour.com) is the reference implementation for "consume fishwrap as an image." Its repository is private; these are the files that make up the pattern:
+[Daily Clamour](https://dailyclamour.com) is the reference implementation for "consume fishwrap as an image." Its repository is [`maxspevack/dailyclamour.com`](https://github.com/maxspevack/dailyclamour.com); these are the files that make up the pattern:
 
 - `Dockerfile` — single-line image pin tracked by Dependabot. The file's only purpose is to be a Dependabot manifest; the Makefile and workflow both `awk` its `FROM` line at run time.
 - `docs/VERSION_POLICY.md` — exact-pin reasoning, Dependabot procedure, Dependabot-vs-Renovate trade-offs, manual override path.
-- `.github/workflows/refresh.yml` — daily cron that pulls the image, validates config, builds, gates on size + structural assertions, deploys via `actions/deploy-pages`. Includes the canonical secrets-injection pattern (GH secret → temp file → bind mount).
+- `.github/workflows/refresh.yml` — daily cron that pulls the image, validates config, builds, gates on size + structural assertions, deploys via `actions/deploy-pages`.
 - `scripts/structural_test.py` — example of post-build assertions that catch silent regressions the size gate misses (section disappearance, Jinja leaks, scoring collapse).
-- `OPERATIONS.md` — operator manual covering daily flow, version bumps, cookie rotation, manual triggers, and troubleshooting.
+- `OPERATIONS.md` — operator manual covering daily flow, version bumps, manual triggers, keeping the schedule alive, and troubleshooting.
 - `Makefile` — runtime-agnostic Make wrapper. Auto-detects `docker` vs `podman`, handles rootless podman user-namespace remap (`--userns=keep-id`) and SELinux relabeling (`:z`), invokes the documented CLI surface.
 
 DC demonstrates:
 
 - Pinning the image version in a `Dockerfile` so Dependabot can track upgrades.
 - Mounting a config directory at `/cfg`. (DC's `config.py` uses `CONFIG_BASE_DIR`-relative paths, so a separate `/output` mount is unnecessary — see §2 for both supported layouts.)
-- Running `fishwrap-build` from GitHub Actions on a daily cron.
+- Running the build from GitHub Actions on a daily cron. (DC runs the four stages `fishwrap-build` runs, one container each, so that a crash in one of them need not end the build; its `Makefile` says why.)
 - Capturing `fishwrap-version` for downstream metadata injection — no Python imports of fishwrap anywhere in the consumer's source.
 - Pre-build (`fishwrap-validate-config`) and post-build (size gate + structural assertions) validation as deploy gates. Nothing runs on the Dependabot PR; the test of a bump is a refresh dispatched on `main` after the merge.
-- Secrets travel via GitHub Actions secrets, written to a temp file at workflow runtime, mounted at `/cfg/secrets.json`.
 
 To start your own fishwrap-powered publication, reproduce this layout with your own config, theme, and content. You should not need to read fishwrap source code at any point.
 
@@ -254,5 +253,5 @@ To start your own fishwrap-powered publication, reproduce this layout with your 
 - [`docs/VERSIONING.md`](VERSIONING.md) — SemVer policy
 - [`docs/CONFIG_SCHEMA.md`](CONFIG_SCHEMA.md) — full config schema (companion document)
 - [`docs/RELEASING.md`](RELEASING.md) — release process used to produce these images
-- [Daily Clamour](https://dailyclamour.com) — canonical consumer (its repository is private)
+- [Daily Clamour](https://dailyclamour.com) — canonical consumer ([repository](https://github.com/maxspevack/dailyclamour.com))
 - [GitHub Releases](https://github.com/maxspevack/fishwrap/releases) — release notes for each version

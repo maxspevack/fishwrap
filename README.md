@@ -51,7 +51,7 @@ Behind the scenes is a SQLite "Newsroom" database that stores the article corpus
 
 ## Run your own
 
-Fishwrap is the engine. A publication is the config and the theme. Start from [`demo/`](demo/), the instance behind The Vanilla: replace its three files and its theme, and you have your own paper. (The Daily Clamour's own repository is private.)
+Fishwrap is the engine. A publication is the config and the theme. Start from [`demo/`](demo/), the instance behind The Vanilla: replace its three files and its theme, and you have your own paper. (The Daily Clamour's own repository is [`maxspevack/dailyclamour.com`](https://github.com/maxspevack/dailyclamour.com). It runs a release image, not `main`, so its layout is the 2.0 one, a `config.py`, not `demo/`'s.)
 
 The two contracts that govern a fork:
 
